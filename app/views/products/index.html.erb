@@ -1,0 +1,13 @@
+<h1> Products list </h1>
+
+  <%= link_to "Add New Product", new_product_path %>
+   <br></br>
+<div id="products">
+    <% @products.each do |product| %>
+       <div>
+        <%= link_to product.name, product %>  
+				<%= button_to "Delete", product, method: :delete, data: { turbo_confirm: "Are you sure to delete product?" } %>
+       </div>
+    <% end %>
+</div>
+
